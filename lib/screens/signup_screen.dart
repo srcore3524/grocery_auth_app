@@ -175,6 +175,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                     ),
                     keyboardType: TextInputType.phone,
+                    maxLength: 11,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Please enter your phone number';

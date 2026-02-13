@@ -62,6 +62,7 @@ class CustomTextField extends StatelessWidget {
   final Widget? suffixIcon;
   final Widget? prefixWidget;
   final TextInputType keyboardType;
+  final int? maxLength;
   final String? Function(String?)? validator;
 
   const CustomTextField({
@@ -73,6 +74,7 @@ class CustomTextField extends StatelessWidget {
     this.suffixIcon,
     this.prefixWidget,
     this.keyboardType = TextInputType.text,
+    this.maxLength,
     this.validator,
   });
 
@@ -82,6 +84,7 @@ class CustomTextField extends StatelessWidget {
       controller: controller,
       obscureText: obscureText,
       keyboardType: keyboardType,
+      maxLength: maxLength,
       validator: validator,
       style: const TextStyle(
         fontSize: 15,
@@ -91,6 +94,7 @@ class CustomTextField extends StatelessWidget {
         hintText: hintText,
         prefixIcon: prefixWidget ?? Icon(prefixIcon, color: AppColors.primaryGreenLight),
         suffixIcon: suffixIcon,
+        counterText: maxLength != null ? '' : null,
       ),
     );
   }
