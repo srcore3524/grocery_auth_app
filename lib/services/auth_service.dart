@@ -10,7 +10,6 @@ class AuthService extends ChangeNotifier {
 
   Stream<User?> get authStateChanges => _auth.authStateChanges();
 
-  /// Sign up with email, password, and display name.
   Future<String?> signUp({
     required String email,
     required String password,
@@ -24,13 +23,12 @@ class AuthService extends ChangeNotifier {
       await credential.user?.updateDisplayName(displayName.trim());
       await credential.user?.reload();
       notifyListeners();
-      return null; // success
+      return null;
     } on FirebaseAuthException catch (e) {
       return _mapAuthError(e.code);
     }
   }
 
-  /// Log in with email and password.
   Future<String?> logIn({
     required String email,
     required String password,
@@ -41,29 +39,26 @@ class AuthService extends ChangeNotifier {
         password: password,
       );
       notifyListeners();
-      return null; // success
+      return null;
     } on FirebaseAuthException catch (e) {
       return _mapAuthError(e.code);
     }
   }
 
-  /// Log out the current user.
   Future<void> logOut() async {
     await _auth.signOut();
     notifyListeners();
   }
 
-  /// Send a password reset email.
   Future<String?> sendPasswordReset(String email) async {
     try {
       await _auth.sendPasswordResetEmail(email: email.trim());
-      return null; // success
+      return null;
     } on FirebaseAuthException catch (e) {
       return _mapAuthError(e.code);
     }
   }
 
-  /// Map Firebase error codes to user-friendly messages.
   String _mapAuthError(String code) {
     switch (code) {
       case 'email-already-in-use':

@@ -78,8 +78,6 @@ class _SignupScreenState extends State<SignupScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 40),
-
-                  // Back button
                   Align(
                     alignment: Alignment.centerLeft,
                     child: IconButton(
@@ -92,12 +90,8 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-
-                  // Logo
                   const AppLogo(size: 60),
                   const SizedBox(height: 24),
-
-                  // Title
                   const Text(
                     'Create Account',
                     textAlign: TextAlign.center,
@@ -117,8 +111,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     ),
                   ),
                   const SizedBox(height: 28),
-
-                  // Full name
                   CustomTextField(
                     controller: _nameController,
                     hintText: 'Full Name',
@@ -131,8 +123,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                   ),
                   const SizedBox(height: 14),
-
-                  // Email
                   CustomTextField(
                     controller: _emailController,
                     hintText: 'Email address',
@@ -150,8 +140,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                   ),
                   const SizedBox(height: 14),
-
-                  // Phone (UK)
                   CustomTextField(
                     controller: _phoneController,
                     hintText: 'Phone Number',
@@ -188,8 +176,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                   ),
                   const SizedBox(height: 14),
-
-                  // Password
                   CustomTextField(
                     controller: _passwordController,
                     hintText: 'Password',
@@ -218,8 +204,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                   ),
                   const SizedBox(height: 14),
-
-                  // Confirm password
                   CustomTextField(
                     controller: _confirmPasswordController,
                     hintText: 'Confirm Password',
@@ -250,8 +234,6 @@ class _SignupScreenState extends State<SignupScreen> {
                     },
                   ),
                   const SizedBox(height: 28),
-
-                  // Sign up button
                   ElevatedButton(
                     onPressed: _isLoading ? null : _handleSignup,
                     child: _isLoading
@@ -266,8 +248,6 @@ class _SignupScreenState extends State<SignupScreen> {
                         : const Text('Create Account'),
                   ),
                   const SizedBox(height: 24),
-
-                  // Login link
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

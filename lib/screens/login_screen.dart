@@ -97,8 +97,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   const SizedBox(height: 40),
-
-                  // Back button
                   Align(
                     alignment: Alignment.centerLeft,
                     child: IconButton(
@@ -111,12 +109,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 20),
-
-                  // Logo
                   const AppLogo(size: 70),
                   const SizedBox(height: 32),
-
-                  // Title
                   const Text(
                     'Welcome Back!',
                     textAlign: TextAlign.center,
@@ -136,8 +130,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 32),
-
-                  // Email field
                   CustomTextField(
                     controller: _emailController,
                     hintText: 'Email address',
@@ -155,8 +147,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                   ),
                   const SizedBox(height: 16),
-
-                  // Password field
                   CustomTextField(
                     controller: _passwordController,
                     hintText: 'Password',
@@ -185,8 +175,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     },
                   ),
                   const SizedBox(height: 10),
-
-                  // Forgot password
                   Align(
                     alignment: Alignment.centerRight,
                     child: TextButton(
@@ -201,8 +189,6 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 20),
-
-                  // Login button
                   ElevatedButton(
                     onPressed: _isLoading ? null : _handleLogin,
                     child: _isLoading
@@ -217,8 +203,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         : const Text('Login'),
                   ),
                   const SizedBox(height: 24),
-
-                  // Signup link
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [

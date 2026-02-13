@@ -15,12 +15,8 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               children: [
                 const SizedBox(height: 50),
-
-                // Logo & Branding
                 const AppLogo(size: 90),
                 const SizedBox(height: 32),
-
-                // Welcome message
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -40,8 +36,6 @@ class HomeScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 36),
-
-                // Feature highlights
                 const Row(
                   children: [
                     Expanded(
@@ -70,24 +64,18 @@ class HomeScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 48),
-
-                // Login button
                 ElevatedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, '/login'),
                   icon: const Icon(Icons.login_rounded),
                   label: const Text('Login'),
                 ),
                 const SizedBox(height: 14),
-
-                // Signup button
                 OutlinedButton.icon(
                   onPressed: () => Navigator.pushNamed(context, '/signup'),
                   icon: const Icon(Icons.person_add_alt_1_rounded),
                   label: const Text('Create Account'),
                 ),
                 const SizedBox(height: 40),
-
-                // Footer
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
