@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/custom_widgets.dart';
 
@@ -7,6 +9,11 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authService = context.watch<AuthService>();
+    final user = authService.currentUser;
+    final displayName = user?.displayName ?? 'User';
+    final email = user?.email ?? '';
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('My Profile'),
@@ -54,18 +61,18 @@ class ProfileScreen extends StatelessWidget {
                   const SizedBox(height: 14),
 
                   // User name
-                  const Text(
-                    'John Doe',
-                    style: TextStyle(
+                  Text(
+                    displayName,
+                    style: const TextStyle(
                       fontSize: 22,
                       fontWeight: FontWeight.w700,
                       color: Colors.white,
                     ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'john.doe@email.com',
-                    style: TextStyle(
+                  Text(
+                    email,
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Colors.white70,
                     ),
@@ -190,8 +197,10 @@ class ProfileScreen extends StatelessWidget {
                           ),
                         ),
                         TextButton(
-                          onPressed: () {
+                          onPressed: () async {
                             Navigator.pop(ctx);
+                            await context.read<AuthService>().logOut();
+                            if (!context.mounted) return;
                             Navigator.pushNamedAndRemoveUntil(
                                 context, '/', (route) => false);
                           },

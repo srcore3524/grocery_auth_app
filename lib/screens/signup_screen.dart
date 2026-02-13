@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/custom_widgets.dart';
 
@@ -18,6 +20,7 @@ class _SignupScreenState extends State<SignupScreen> {
   final _confirmPasswordController = TextEditingController();
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
+  bool _isLoading = false;
 
   @override
   void dispose() {
@@ -29,16 +32,36 @@ class _SignupScreenState extends State<SignupScreen> {
     super.dispose();
   }
 
-  void _handleSignup() {
-    if (_formKey.currentState!.validate()) {
-      // Simulate signup — navigate to login
+  Future<void> _handleSignup() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() => _isLoading = true);
+
+    final authService = context.read<AuthService>();
+    final error = await authService.signUp(
+      email: _emailController.text,
+      password: _passwordController.text,
+      displayName: _nameController.text,
+    );
+
+    if (!mounted) return;
+    setState(() => _isLoading = false);
+
+    if (error != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error),
+          backgroundColor: AppColors.errorRed,
+        ),
+      );
+    } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Account created successfully! Please login.'),
+          content: Text('Account created successfully!'),
           backgroundColor: AppColors.primaryGreen,
         ),
       );
-      Navigator.pushReplacementNamed(context, '/login');
+      Navigator.pushNamedAndRemoveUntil(context, '/profile', (route) => false);
     }
   }
 
@@ -138,6 +161,13 @@ class _SignupScreenState extends State<SignupScreen> {
                       if (value == null || value.trim().isEmpty) {
                         return 'Please enter your phone number';
                       }
+                      final digits = value.trim().replaceAll(RegExp(r'[^\d]'), '');
+                      if (digits.length < 7) {
+                        return 'Phone number must be at least 7 digits';
+                      }
+                      if (!RegExp(r'^[\d\s\-\+\(\)]+$').hasMatch(value.trim())) {
+                        return 'Please enter a valid phone number';
+                      }
                       return null;
                     },
                   ),
@@ -162,7 +192,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                     ),
                     validator: (value) {
-                      if (value == null || value.isEmpty) {
+                      if (value == null || value.trim().isEmpty) {
                         return 'Please enter a password';
                       }
                       if (value.length < 6) {
@@ -194,7 +224,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       ),
                     ),
                     validator: (value) {
-                      if (value == null || value.isEmpty) {
+                      if (value == null || value.trim().isEmpty) {
                         return 'Please confirm your password';
                       }
                       if (value != _passwordController.text) {
@@ -207,8 +237,17 @@ class _SignupScreenState extends State<SignupScreen> {
 
                   // Sign up button
                   ElevatedButton(
-                    onPressed: _handleSignup,
-                    child: const Text('Create Account'),
+                    onPressed: _isLoading ? null : _handleSignup,
+                    child: _isLoading
+                        ? const SizedBox(
+                            height: 22,
+                            width: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.5,
+                              color: Colors.white,
+                            ),
+                          )
+                        : const Text('Create Account'),
                   ),
                   const SizedBox(height: 24),
 
