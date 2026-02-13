@@ -8,48 +8,15 @@ class AppLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: AppColors.primaryGreen,
-            borderRadius: BorderRadius.circular(size * 0.25),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.primaryGreen.withOpacity(0.3),
-                blurRadius: 16,
-                offset: const Offset(0, 6),
-              ),
-            ],
-          ),
-          child: Icon(
-            Icons.shopping_basket_rounded,
-            size: size * 0.5,
-            color: Colors.white,
-          ),
+    return Center(
+      child: ClipOval(
+        child: Image.asset(
+          'assets/images/logo.png',
+          width: size * 2.5,
+          height: size * 2.5,
+          fit: BoxFit.cover,
         ),
-        const SizedBox(height: 12),
-        Text(
-          'FreshMart',
-          style: TextStyle(
-            fontSize: size * 0.32,
-            fontWeight: FontWeight.w800,
-            color: AppColors.primaryGreen,
-            letterSpacing: 1,
-          ),
-        ),
-        Text(
-          'Fresh & Natural Grocery',
-          style: TextStyle(
-            fontSize: size * 0.16,
-            color: AppColors.textMedium,
-            letterSpacing: 0.5,
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
