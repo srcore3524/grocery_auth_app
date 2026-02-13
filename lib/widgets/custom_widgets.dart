@@ -60,6 +60,7 @@ class CustomTextField extends StatelessWidget {
   final IconData prefixIcon;
   final bool obscureText;
   final Widget? suffixIcon;
+  final Widget? prefixWidget;
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
 
@@ -70,6 +71,7 @@ class CustomTextField extends StatelessWidget {
     required this.prefixIcon,
     this.obscureText = false,
     this.suffixIcon,
+    this.prefixWidget,
     this.keyboardType = TextInputType.text,
     this.validator,
   });
@@ -87,7 +89,7 @@ class CustomTextField extends StatelessWidget {
       ),
       decoration: InputDecoration(
         hintText: hintText,
-        prefixIcon: Icon(prefixIcon, color: AppColors.primaryGreenLight),
+        prefixIcon: prefixWidget ?? Icon(prefixIcon, color: AppColors.primaryGreenLight),
         suffixIcon: suffixIcon,
       ),
     );

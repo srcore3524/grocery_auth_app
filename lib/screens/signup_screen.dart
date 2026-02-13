@@ -151,22 +151,37 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                   const SizedBox(height: 14),
 
-                  // Phone
+                  // Phone (UK)
                   CustomTextField(
                     controller: _phoneController,
                     hintText: 'Phone Number',
                     prefixIcon: Icons.phone_outlined,
+                    prefixWidget: Padding(
+                      padding: const EdgeInsets.only(left: 12, right: 8),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: const [
+                          Text('🇬🇧', style: TextStyle(fontSize: 20)),
+                          SizedBox(width: 6),
+                          Text(
+                            '+44',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.textDark,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                     keyboardType: TextInputType.phone,
                     validator: (value) {
                       if (value == null || value.trim().isEmpty) {
                         return 'Please enter your phone number';
                       }
                       final digits = value.trim().replaceAll(RegExp(r'[^\d]'), '');
-                      if (digits.length < 7) {
-                        return 'Phone number must be at least 7 digits';
-                      }
-                      if (!RegExp(r'^[\d\s\-\+\(\)]+$').hasMatch(value.trim())) {
-                        return 'Please enter a valid phone number';
+                      if (digits.length < 10 || digits.length > 11) {
+                        return 'Enter a valid UK number (e.g. 07XXX XXXXXX)';
                       }
                       return null;
                     },
